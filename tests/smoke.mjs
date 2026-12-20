@@ -32,6 +32,11 @@ async function rpc(method, params, id = ++rpcId) {
   return { res, body };
 }
 
+const UTM = "utm_source=mcp&utm_medium=ai_assistant&utm_campaign=yshc_mcp";
+const DIRECT_EMAIL = ["patty", "yourselfhealthcoach.com"].join("@");
+const SPEAKING_FORM = "https://yourselfhealthcoach.com/book-patty/";
+const COACHING_FORM = "https://yourselfhealthcoach.com/mental-strength-training/";
+const GENERAL_FORM = "https://yourselfhealthcoach.com/contact/";
 const allText = [];
 
 // GET routes
@@ -80,7 +85,8 @@ check("/api/faq returns FAQs with sources", faq.faq.length >= 10 && faq.faq.ever
 const faqFiltered = await (await call("/api/faq?topic=speaking")).json();
 check("/api/faq?topic=speaking filters results", faqFiltered.filteredBy === "speaking" && faqFiltered.count > 0 && faqFiltered.count < faq.count);
 const overview = await (await call("/api/overview")).json();
-check("/api/overview has contact email and page", overview.contact.email === "patty@yourselfhealthcoach.com" && overview.contact.contactUrl.startsWith("https://yourselfhealthcoach.com/contact/"));
+check("/api/overview has contact page and no email field", !("email" in overview.contact) && overview.contact.contactUrl.startsWith("https://yourselfhealthcoach.com/contact/"));
+check("/api/overview routes inquiries to the three website forms", overview.contact.inquiryForms?.speaking?.formUrl === SPEAKING_FORM + "?" + UTM && overview.contact.inquiryForms?.coaching?.formUrl === COACHING_FORM + "?" + UTM && overview.contact.inquiryForms?.general?.formUrl === GENERAL_FORM + "?" + UTM, JSON.stringify(overview.contact));
 const card = await (await call("/.well-known/mcp/server-card.json")).json();
 check("server card lists 4 tools and streamable-http", card.tools.length === 4 && card.transport.type === "streamable-http");
 const nf = await call("/does-not-exist");
@@ -160,14 +166,15 @@ for (const name of ["get_services", "get_service_areas", "get_business_faq", "ge
 // Content rules
 const joined = allText.join("\n");
 const emails = [...new Set(joined.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [])];
-check("Only the public business email appears", emails.every((e) => e === "patty@yourselfhealthcoach.com"), emails.join(","));
+check("No email address appears in any output", emails.length === 0, emails.join(","));
+check("No direct business email appears in any output", !joined.toLowerCase().includes(DIRECT_EMAIL));
+check("No mailto: link appears in any output", !/mailto:/i.test(joined));
 check("No Instagram references", !/instagram/i.test(joined));
 check("No agency legacy names", !/\bHDS\b|\bDBA\b/.test(joined));
 check("No em dashes in output", !joined.includes("\u2014"));
 check("Trademark marks present", joined.includes("Your Self-Health Coach™") && joined.includes("Mental Strength Training™") && joined.includes("Positive Intelligence®") && joined.includes("High-Intensity Safe Strength Training®"));
 
 // UTM tracking checks
-const UTM = "utm_source=mcp&utm_medium=ai_assistant&utm_campaign=yshc_mcp";
 const SITE_RE = /https:\/\/(?:www\.)?yourselfhealthcoach\.com(?:\/[^\s"'<>)\\\]\]]*)?/g;
 function untracked(body) {
   const decoded = body.replace(/&amp;/g, "&");
@@ -192,7 +199,7 @@ for (const p of ["/", "/privacy", "/llms.txt", "/llms-full.txt", "/openapi.json"
 }
 {
   const o = await (await call("/openapi.json")).json();
-  check("UTM: openapi.json contact url is tracked", o.info.contact.url === "https://yourselfhealthcoach.com/contact/?" + UTM && o.info.contact.email === "patty@yourselfhealthcoach.com");
+  check("UTM: openapi.json contact url is tracked and has no email", o.info.contact.url === "https://yourselfhealthcoach.com/contact/?" + UTM && !("email" in o.info.contact));
 }
 {
   const { body } = await rpc("initialize", { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "smoke", version: "0" } });
@@ -210,9 +217,33 @@ for (const name of ["get_services", "get_service_areas", "get_business_faq", "ge
   const st = JSON.stringify(body?.result?.structuredContent || {});
   check("UTM: MCP tools/call " + name + " structuredContent site links are tracked", untracked(st).length === 0);
 }
+// Direct email removal: every route and MCP output must omit the email and mailto:, and route to the forms.
+const SPEAK_T = SPEAKING_FORM + "?" + UTM, COACH_T = COACHING_FORM + "?" + UTM, GEN_T = GENERAL_FORM + "?" + UTM;
+const noEmail = (b) => !b.toLowerCase().includes(DIRECT_EMAIL) && !/mailto:/i.test(b);
+const hasForms = (b) => { const d = b.replace(/&amp;/g, "&"); return d.includes(SPEAK_T) && d.includes(COACH_T) && d.includes(GEN_T); };
+for (const p of ["/", "/privacy", "/llms.txt", "/llms-full.txt", "/openapi.json", "/.well-known/mcp/server-card.json", "/health", "/api/overview", "/api/services", "/api/service-areas", "/api/faq"]) {
+  const body = await (await call(p)).text();
+  check("No email: GET " + p + " omits the direct email and mailto:", noEmail(body));
+  check("Forms: GET " + p + " links the three UTM-tracked inquiry forms", hasForms(body), body.length + " bytes");
+}
+for (const p of ["/robots.txt"]) {
+  const res = await call(p);
+  check("No email: GET " + p + " returns 200 and omits the direct email and mailto:", res.status === 200 && noEmail(await res.text()));
+}
 {
-  const body = await (await call("/")).text();
-  check("UTM: public email stays untagged", body.includes("mailto:patty@yourselfhealthcoach.com") && !body.includes("patty@yourselfhealthcoach.com?"));
+  const { body } = await rpc("tools/list");
+  check("No email: MCP tools/list omits the direct email and mailto:", noEmail(JSON.stringify(body)));
+  check("No email: tool descriptions no longer mention a public business email", !/email/i.test(JSON.stringify(body?.result?.tools || []).replace(/email list/gi, "")));
+}
+{
+  const { body } = await rpc("initialize", { protocolVersion: "2025-03-26" });
+  check("No email: MCP initialize omits the direct email and mailto:", noEmail(JSON.stringify(body)));
+}
+for (const [name, args] of [["get_services", {}], ["get_service_areas", {}], ["get_business_faq", {}], ["get_business_faq", { topic: "contact" }], ["get_business_overview_and_contact", {}]]) {
+  const { body } = await rpc("tools/call", { name, arguments: args });
+  const t = JSON.stringify(body);
+  check("No email: MCP tools/call " + name + (args.topic ? " (topic " + args.topic + ")" : "") + " omits the direct email and mailto:", noEmail(t));
+  check("Forms: MCP tools/call " + name + (args.topic ? " (topic " + args.topic + ")" : "") + " returns the three UTM-tracked inquiry forms", hasForms(t));
 }
 
 console.log("\n" + passed + " passed, " + failures.length + " failed");
