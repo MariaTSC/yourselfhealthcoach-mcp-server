@@ -18,6 +18,17 @@ const CORS: Record<string, string> = {
 };
 
 const biz = config.business;
+const forms = biz.inquiryForms;
+
+// Inquiry routing. Direct email is intentionally not published, so every inquiry goes through a
+// website form that records the visit source.
+function inquiryRouting() {
+  return {
+    speaking: { label: "Speaking, keynotes and workshops", formUrl: forms.speaking },
+    coaching: { label: "Executive coaching and Mental Strength Training™", formUrl: forms.coaching },
+    general: { label: "General inquiries, media and contact", formUrl: forms.general },
+  };
+}
 
 function baseUrl(request: Request): string {
   const configured: string = config.workerUrl || "";
@@ -74,8 +85,11 @@ function addUtm(url: string): string {
 
 // Rewrites site links in a rendered response body. In HTML, ampersands are written as &amp;.
 function trackSiteLinks(body: string, html: boolean): string {
-  return body.replace(SITE_URL_RE, (m) => {
-    const tracked = addUtm(m);
+  return body.replace(SITE_URL_RE, (match) => {
+    // Keep sentence punctuation that follows a link (for example a comma or period) outside the URL.
+    const tail = match.match(/[.,;:!?]+$/)?.[0] ?? "";
+    const m = tail ? match.slice(0, -tail.length) : match;
+    const tracked = addUtm(m) + tail;
     return html ? tracked.replace(/&/g, "&amp;") : tracked;
   });
 }
@@ -89,11 +103,12 @@ function servicesPayload() {
     services: config.services,
     publicResources: config.publicResources,
     note: "Prices are not published on the website. Contact Patty for details.",
+    inquiryForms: inquiryRouting(),
   };
 }
 
 function serviceAreasPayload() {
-  return { business: biz.name, serviceAreas: config.serviceAreas };
+  return { business: biz.name, serviceAreas: config.serviceAreas, inquiryForms: inquiryRouting() };
 }
 
 function faqPayload(topic?: string) {
@@ -107,7 +122,7 @@ function faqPayload(topic?: string) {
       .sort((a, b) => b.score - a.score);
     if (scored.length) items = scored.map((x) => x.f);
   }
-  return { business: biz.name, count: items.length, faq: items, filteredBy: t || null };
+  return { business: biz.name, count: items.length, faq: items, filteredBy: t || null, inquiryForms: inquiryRouting() };
 }
 
 function overviewPayload() {
@@ -119,7 +134,7 @@ function overviewPayload() {
       substack: config.channels.substack,
       emailList: config.channels.emailList,
     },
-    contact: { contactUrl: biz.contactUrl, email: biz.email, phone: biz.phone },
+    contact: { contactUrl: biz.contactUrl, inquiryForms: inquiryRouting(), phone: biz.phone },
     sources: config.sources,
     lastVerified: config.lastVerified,
   };
@@ -162,7 +177,7 @@ const TOOLS = [
     name: "get_business_overview_and_contact",
     title: "Get business overview and contact",
     description:
-      "Returns an overview of Your Self-Health Coach™ and Patty Durell, including description, credentials, highlights, website, contact page, public business email and official channels.",
+      "Returns an overview of Your Self-Health Coach™ and Patty Durell, including description, credentials, highlights, website, contact page, inquiry forms for speaking, coaching and general questions, and official channels.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -263,13 +278,17 @@ function llmsTxt(base: string, full: boolean): string {
   L.push("- Business: " + biz.name + ", founded by " + biz.founder);
   L.push("- Website: " + biz.website);
   L.push("- Contact page: " + biz.contactUrl);
-  L.push("- Email: " + biz.email);
   L.push("- Location: " + biz.location);
   L.push("- Service area: " + config.serviceAreas.summary);
   L.push("- Book: " + biz.book.title);
   L.push("- Framework: " + biz.framework.name + ", " + biz.framework.keys.map((k) => k.key).join(", ") + ", " + biz.framework.ribbon.toLowerCase());
   L.push("- LinkedIn: " + config.channels.linkedin);
   L.push("- Substack: " + config.channels.substack);
+  L.push("", "## How to inquire", "");
+  L.push("Inquiries go through the website forms below.", "");
+  L.push("- Speaking, keynotes and workshops: [Book Patty](" + forms.speaking + ")");
+  L.push("- Executive coaching and Mental Strength Training™: [Mental Strength Training](" + forms.coaching + ")");
+  L.push("- General inquiries, media and contact: [Contact](" + forms.general + ")");
   L.push("", "## Services", "");
   for (const s of config.services) L.push("- [" + s.name + "](" + s.url + "): " + s.summary + (full ? " " + s.scope : ""));
   L.push("", "## Public resources", "");
@@ -322,8 +341,8 @@ function openapi(base: string) {
       title: biz.name + " Public Data API",
       version: SERVER_VERSION,
       description:
-        "Read-only public data feed for " + biz.name + " and " + biz.founder + ", covering services, service areas, frequently asked questions, and business overview and contact details.",
-      contact: { name: biz.name, url: biz.contactUrl, email: biz.email },
+        "Read-only public data feed for " + biz.name + " and " + biz.founder + ", covering services, service areas, frequently asked questions, and business overview and contact details. Inquiries go through the website forms: speaking, keynotes and workshops at " + forms.speaking + ", executive coaching and Mental Strength Training™ at " + forms.coaching + ", and general inquiries, media and contact at " + forms.general + ".",
+      contact: { name: biz.name, url: biz.contactUrl },
     },
     servers: [{ url: base }],
     paths: {
@@ -408,8 +427,13 @@ function landing(base: string): string {
     "<p>" + esc(biz.description) + "</p>",
     "<p>Location: " + esc(biz.location) + ". Service area: " + esc(config.serviceAreas.summary) + "</p>",
     '<p>Website: <a href="' + esc(biz.website) + '">' + esc(biz.website) + "</a><br>",
-    'Contact: <a href="' + esc(biz.contactUrl) + '">' + esc(biz.contactUrl) + "</a><br>",
-    'Email: <a href="mailto:' + esc(biz.email) + '">' + esc(biz.email) + "</a></p>",
+    'Contact: <a href="' + esc(biz.contactUrl) + '">' + esc(biz.contactUrl) + "</a></p>",
+    "<p>Inquiries go through the website forms.</p>",
+    "<ul>",
+    '<li>Speaking, keynotes and workshops: <a href="' + esc(forms.speaking) + '">' + esc(forms.speaking) + "</a></li>",
+    '<li>Executive coaching and Mental Strength Training™: <a href="' + esc(forms.coaching) + '">' + esc(forms.coaching) + "</a></li>",
+    '<li>General inquiries, media and contact: <a href="' + esc(forms.general) + '">' + esc(forms.general) + "</a></li>",
+    "</ul>",
     "</section>",
     '<section class="card">',
     "<h2>Services</h2>",
@@ -460,7 +484,7 @@ function privacyPage(): string {
     "<h2>Business privacy policy</h2>",
     "<p>For how " + esc(biz.founder) + ' handles personal information on her website and in her services, please read the <a href="' + esc(biz.privacyPolicyUrl) + '">privacy policy on ' + esc(biz.website) + "</a>.</p>",
     "<h2>Contact</h2>",
-    '<p>Questions can be sent through <a href="' + esc(biz.contactUrl) + '">' + esc(biz.contactUrl) + '</a> or by email to <a href="mailto:' + esc(biz.email) + '">' + esc(biz.email) + "</a>.</p>",
+    '<p>Questions can be sent through the contact form at <a href="' + esc(biz.contactUrl) + '">' + esc(biz.contactUrl) + '</a>. Speaking, keynote and workshop requests go through <a href="' + esc(forms.speaking) + '">' + esc(forms.speaking) + '</a>, and executive coaching and Mental Strength Training™ inquiries go through <a href="' + esc(forms.coaching) + '">' + esc(forms.coaching) + "</a>.</p>",
     '<p><a href="/">Back to the server overview</a></p>',
     "</main></body></html>",
   ].join("\n");
@@ -479,6 +503,7 @@ function serverCard(base: string) {
     tools: TOOLS.map((t) => ({ name: t.name, description: t.description })),
     documentation: { llmsTxt: base + "/llms.txt", openapi: base + "/openapi.json", website: biz.website },
     provider: { name: biz.name, url: biz.website },
+    inquiryForms: inquiryRouting(),
   };
 }
 
@@ -507,7 +532,7 @@ export default {
           res = text(landing(base), "text/html; charset=utf-8");
           break;
         case "/health":
-          res = json({ status: "ok", server: SERVER_NAME, version: SERVER_VERSION, business: biz.name });
+          res = json({ status: "ok", server: SERVER_NAME, version: SERVER_VERSION, business: biz.name, inquiryForms: inquiryRouting() });
           break;
         case "/.well-known/mcp/server-card.json":
         case "/.well-known/mcp.json":

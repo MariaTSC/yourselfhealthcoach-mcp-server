@@ -18,7 +18,11 @@
     "contactUrl": "https://yourselfhealthcoach.com/contact/",
     "speakingUrl": "https://yourselfhealthcoach.com/speaking/",
     "privacyPolicyUrl": "https://yourselfhealthcoach.com/privacy-policy/",
-    "email": "patty@yourselfhealthcoach.com",
+    "inquiryForms": {
+      "speaking": "https://yourselfhealthcoach.com/book-patty/",
+      "coaching": "https://yourselfhealthcoach.com/mental-strength-training/",
+      "general": "https://yourselfhealthcoach.com/contact/"
+    },
     "phone": null,
     "address": null,
     "location": "Florida-based, near Tampa, Florida",
@@ -97,7 +101,7 @@
     {
       "name": "12-Week Self-Health Coaching and Mental Strength Training™",
       "summary": "One-on-one Self-Health coaching over 12 weeks for high-performing people ready to quiet the inner critic, rebuild self-trust, and create habits that support their actual life.",
-      "scope": "Mental fitness, self-awareness, habit-building, and whole-person wellbeing. Coaching inquiries go through the contact form or email, and Patty reviews each inquiry to see whether Self-Health Coaching is a good fit.",
+      "scope": "Mental fitness, self-awareness, habit-building, and whole-person wellbeing. Coaching inquiries go through the Mental Strength Training form at https://yourselfhealthcoach.com/mental-strength-training/, and Patty reviews each inquiry to see whether Self-Health Coaching is a good fit.",
       "format": "12-week coaching program",
       "price": null,
       "url": "https://yourselfhealthcoach.com/contact/",
@@ -215,6 +219,16 @@
       "question": "What can I contact Patty about?",
       "answer": "You can contact Patty about Self-Health coaching, Mental Strength Training™, keynote speaking, workshops, retreats, media interviews, partnerships, book resources, and Self-Health resources.",
       "source": "https://yourselfhealthcoach.com/contact/"
+    },
+    {
+      "question": "How can I book Patty for speaking, a keynote or a workshop?",
+      "answer": "Please send speaking, keynote and workshop requests through the Book Patty form at https://yourselfhealthcoach.com/book-patty/, and include your event date, location, audience size, event format and topic interest.",
+      "source": "https://yourselfhealthcoach.com/book-patty/"
+    },
+    {
+      "question": "How can I inquire about executive coaching or Mental Strength Training™?",
+      "answer": "Please send executive coaching and Mental Strength Training™ inquiries through the form at https://yourselfhealthcoach.com/mental-strength-training/, and Patty reviews each inquiry to see whether coaching is a good fit.",
+      "source": "https://yourselfhealthcoach.com/mental-strength-training/"
     },
     {
       "question": "What should I include for a speaking inquiry?",
