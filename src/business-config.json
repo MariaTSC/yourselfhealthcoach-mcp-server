@@ -1,0 +1,313 @@
+{
+  "_comment": "Verified business facts for the Your Self-Health Coach™ MCP server, llms.txt and OpenAPI feed. Uses Patty Durell's approved November 2026 Brand Guidelines and live website facts.",
+  "configStatus": "APPROVED",
+  "lastVerified": "2026-12-20",
+  "workerUrl": "https://yourselfhealthcoach-mcp-server.thescalingcompany.workers.dev",
+  "business": {
+    "name": "Your Self-Health Coach™",
+    "legalName": null,
+    "founder": "Patty Durell",
+    "founderCredentials": "Self-Health Coach™, Keynote Speaker, Author, Positive Intelligence® Coach, Licensed Physical Therapist Assistant, and founder of Rock Solid Fitness",
+    "tagline": "Transform your SELF to transform your LIFE.",
+    "masterLine": "The only way to make the team better is to make your SELF better.",
+    "shortDescription": "Your Self-Health Coach™ is Patty Durell's practice for Self-Health coaching, keynote speaking and workshops, and Self-Health resources built around the 4 Keys to Thriving in Mind and Body.",
+    "description": "Patty Durell is a Self-Health Coach™, keynote speaker, author, Positive Intelligence® Coach, Licensed Physical Therapist Assistant, and founder of Rock Solid Fitness. She helps high-performing people stop abandoning themselves and rebuild mental fitness, physical resilience, self-compassion, energy, confidence, and self-trust.",
+    "selfHealthDefinition": "Self-Health is Patty Durell's whole-person approach to caring for your mind, body, habits, values, and inner life so you can stop abandoning yourself and live with more clarity, strength, compassion, and self-trust.",
+    "website": "https://yourselfhealthcoach.com/",
+    "aboutUrl": "https://yourselfhealthcoach.com/",
+    "contactUrl": "https://yourselfhealthcoach.com/contact/",
+    "speakingUrl": "https://yourselfhealthcoach.com/speaking/",
+    "privacyPolicyUrl": "https://yourselfhealthcoach.com/privacy-policy/",
+    "email": "patty@yourselfhealthcoach.com",
+    "phone": null,
+    "address": null,
+    "location": "Florida-based, near Tampa, Florida",
+    "hours": null,
+    "languages": [
+      "English"
+    ],
+    "audience": "High-performing people, and for speaking, executives and employees at conferences, corporate events, offsites, retreats and association events",
+    "book": {
+      "title": "Optimal Health Made Simple: The Four Keys to Thriving in Mind and Body",
+      "availability": "Available now at Rock Solid Fitness and will be available online soon."
+    },
+    "framework": {
+      "name": "The 4 Keys to Thriving in Mind and Body",
+      "ribbon": "Held together by self-compassion",
+      "keys": [
+        {
+          "key": "Train Right",
+          "outcome": "Strength",
+          "summary": "Strength, resilience, confidence, and physical capacity."
+        },
+        {
+          "key": "Eat Right",
+          "outcome": "Energy",
+          "summary": "Fuel, nourishment, energy, and realistic nutrition habits."
+        },
+        {
+          "key": "Rest Right",
+          "outcome": "Recovery",
+          "summary": "Recovery, sleep, nervous system repair, and sustainable energy."
+        },
+        {
+          "key": "Live Right",
+          "outcome": "Purpose",
+          "summary": "Values, boundaries, relationships, joy, and Self-trust."
+        }
+      ]
+    },
+    "trademarks": {
+      "pattyDurell": [
+        "Your Self-Health Coach™",
+        "Self-Health Coach™",
+        "Mental Strength Training™",
+        "HIST, High-Intensity Safe Strength Training®"
+      ],
+      "thirdParty": [
+        "Positive Intelligence® (trademark of Positive Intelligence, LLC)",
+        "PQ® (trademark of Positive Intelligence, LLC)",
+        "Saboteur Assessment (belongs to Positive Intelligence, LLC)"
+      ]
+    },
+    "boundaries": "Self-Health Coaching is not licensed clinical therapy, medical treatment, or crisis support. It is a mental fitness, self-awareness, habit-building, and whole-person wellbeing process."
+  },
+  "brand": {
+    "source": "Patty Durell Brand Guidelines (November 2026, Google Drive: Patty_Durell_Brand_Guidelines_for_AI.md and patty-durell-brand.json)",
+    "colors": {
+      "midnight": "#14032A",
+      "plum": "#2B0650",
+      "royal": "#5A3090",
+      "gold": "#C9AE55",
+      "pearl": "#F8F6F1",
+      "lilac": "#BBA6E0"
+    },
+    "fonts": {
+      "name": "Bodoni Moda",
+      "display": "Fraunces",
+      "sans": "Montserrat",
+      "body": "Source Sans 3"
+    },
+    "colorRules": [
+      "Gold about 10% of any surface",
+      "Gold never on Pearl, and on light grounds the accent is Royal"
+    ]
+  },
+  "services": [
+    {
+      "name": "12-Week Self-Health Coaching and Mental Strength Training™",
+      "summary": "One-on-one Self-Health coaching over 12 weeks for high-performing people ready to quiet the inner critic, rebuild self-trust, and create habits that support their actual life.",
+      "scope": "Mental fitness, self-awareness, habit-building, and whole-person wellbeing. Coaching inquiries go through the contact form or email, and Patty reviews each inquiry to see whether Self-Health Coaching is a good fit.",
+      "format": "12-week coaching program",
+      "price": null,
+      "url": "https://yourselfhealthcoach.com/contact/",
+      "sources": [
+        "https://yourselfhealthcoach.com/home/",
+        "https://yourselfhealthcoach.com/contact/",
+        "https://yourselfhealthcoach.com/"
+      ]
+    },
+    {
+      "name": "Self-Health Coach™ Workshops and Keynotes",
+      "summary": "Interactive business education programs for executives and employees, covering Self-Health, mental fitness and sustainable wellbeing.",
+      "scope": "Keynotes, interactive sessions and breakouts for conferences, corporate events, offsites, retreats, leadership offsites, wellness programming, association events, and virtual sessions. Topics and formats can be tailored to the event, audience and desired outcome.",
+      "topics": [
+        "Self-Health for People Others Rely On",
+        "The 4 Keys to Thriving in Mind and Body",
+        "Quieting the Inner Critic",
+        "The 6 Drivers of a Joyful, Successful Life"
+      ],
+      "formats": [
+        "Keynotes",
+        "Interactive Sessions",
+        "Breakouts"
+      ],
+      "price": null,
+      "url": "https://yourselfhealthcoach.com/speaking/",
+      "sources": [
+        "https://yourselfhealthcoach.com/speaking/",
+        "https://yourselfhealthcoach.com/home/"
+      ]
+    },
+    {
+      "name": "Positive Intelligence® Saboteur Assessment Guidance",
+      "summary": "Patty uses the Positive Intelligence® Saboteur Assessment as a starting point for identifying inner critic patterns, mental fitness barriers, self-abandonment habits and stress patterns.",
+      "scope": "People can take the assessment on the website and forward their results to Patty so she can help them understand what the results mean and how they connect to their Self-Health work. Positive Intelligence®, PQ® and the Saboteur Assessment belong to Positive Intelligence, LLC.",
+      "price": null,
+      "url": "https://yourselfhealthcoach.com/saboteur-assessment/",
+      "sources": [
+        "https://yourselfhealthcoach.com/saboteur-assessment/",
+        "https://yourselfhealthcoach.com/home/"
+      ]
+    }
+  ],
+  "publicResources": [
+    {
+      "name": "TDEE Calculator",
+      "url": "https://yourselfhealthcoach.com/tdee-calculator/",
+      "note": "Public web tool."
+    },
+    {
+      "name": "Daily Self-Health Tracker",
+      "url": "https://yourselfhealthcoach.com/daily-self-health-tracker/",
+      "note": "Public browser-based tracker."
+    },
+    {
+      "name": "Four Keys Resources",
+      "url": "https://yourselfhealthcoach.com/four-keys-resources/",
+      "note": "Overview of public tools and the password-protected Self-Health Resource Library."
+    }
+  ],
+  "serviceAreas": {
+    "summary": "Patty is based in Florida, near Tampa, and works with clients and events across the United States and virtually.",
+    "base": "Florida, based near Tampa",
+    "coaching": "United States and virtual coaching clients",
+    "speaking": "Based near Tampa, Florida, and available across the United States and virtually",
+    "areas": [
+      "Florida (base, near Tampa)",
+      "United States",
+      "Virtual coaching and virtual events"
+    ],
+    "international": null,
+    "exclusions": null,
+    "sources": [
+      "https://yourselfhealthcoach.com/speaking/",
+      "https://yourselfhealthcoach.com/"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Who is Patty Durell?",
+      "answer": "Patty Durell is a Self-Health Coach™, keynote speaker, author, Positive Intelligence® Coach, Licensed Physical Therapist Assistant, and founder of Rock Solid Fitness. She helps high-performing people rebuild mental fitness, physical resilience, self-compassion, energy, confidence, and self-trust.",
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "question": "What is Self-Health?",
+      "answer": "Self-Health is Patty Durell's whole-person approach to caring for your mind, body, habits, values, and inner life so you can stop abandoning yourself and live with more clarity, strength, compassion, and self-trust.",
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "question": "Is Self-Health Coaching therapy or medical treatment?",
+      "answer": "No. Self-Health Coaching is not licensed clinical therapy, medical treatment, or crisis support. It is a mental fitness, self-awareness, habit-building, and whole-person wellbeing process.",
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "question": "What does Patty speak about?",
+      "answer": "Patty speaks about Self-Health, mental fitness, sustainable wellbeing, self-compassion, the inner critic, and the 4 Keys to Thriving in Mind and Body.",
+      "source": "https://yourselfhealthcoach.com/speaking/"
+    },
+    {
+      "question": "Can Patty speak at corporate or professional events?",
+      "answer": "Yes. Patty is available for conferences, corporate events, retreats, leadership offsites, wellness programming, association events, women's events, and virtual sessions.",
+      "source": "https://yourselfhealthcoach.com/speaking/"
+    },
+    {
+      "question": "Can the talk be customized?",
+      "answer": "Yes. Patty can tailor the topic, tone, examples, and audience takeaways based on the event, group, and desired outcome.",
+      "source": "https://yourselfhealthcoach.com/speaking/"
+    },
+    {
+      "question": "Are the sessions interactive?",
+      "answer": "They can be. Depending on the format, Patty can include reflection prompts, discussion, practical exercises, or the Positive Intelligence® Saboteur Assessment.",
+      "source": "https://yourselfhealthcoach.com/speaking/"
+    },
+    {
+      "question": "What can I contact Patty about?",
+      "answer": "You can contact Patty about Self-Health coaching, Mental Strength Training™, keynote speaking, workshops, retreats, media interviews, partnerships, book resources, and Self-Health resources.",
+      "source": "https://yourselfhealthcoach.com/contact/"
+    },
+    {
+      "question": "What should I include for a speaking inquiry?",
+      "answer": "Include your event date, location, audience size, event format, topic interest, and any goals for the session. If you do not have every detail yet, share what you know.",
+      "source": "https://yourselfhealthcoach.com/contact/"
+    },
+    {
+      "question": "What should I include for a coaching inquiry?",
+      "answer": "Share what brought you to Patty's work, what you are ready to change or rebuild, and what you would most like to understand about yourself right now.",
+      "source": "https://yourselfhealthcoach.com/contact/"
+    },
+    {
+      "question": "What are Patty Durell's 4 Keys?",
+      "answer": "Patty's 4 Keys are Train Right, Eat Right, Rest Right, and Live Right, held together by self-compassion. They are the foundation of her Self-Health framework and the structure behind the tools on the resources page.",
+      "source": "https://yourselfhealthcoach.com/four-keys-resources/"
+    },
+    {
+      "question": "Where can I get Patty's book?",
+      "answer": "Optimal Health Made Simple is available now at Rock Solid Fitness and will be available online soon.",
+      "source": "https://yourselfhealthcoach.com/four-keys-resources/"
+    }
+  ],
+  "highlights": [
+    {
+      "text": "30+ years working with real people, real bodies, and real lives",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Licensed Physical Therapist Assistant, with a clinical foundation in rehabilitation and physical therapy",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Positive Intelligence® Coach",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Founder and CEO of Rock Solid Fitness in Dunedin, Florida",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Author of Optimal Health Made Simple: The Four Keys to Thriving in Mind and Body",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Certified Functional Aging Specialist",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Creator of HIST, High-Intensity Safe Strength Training®",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Advisory board member for Keiser University and St. Petersburg College health and exercise science programs",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Medical volunteer at the 2026 Boston Marathon",
+      "date": "2026",
+      "source": "https://yourselfhealthcoach.com/"
+    },
+    {
+      "text": "Appeared on the Great Day Live Tampa Bay Fitness Friday segment, \"Weightlifting Through Menopause\"",
+      "date": null,
+      "source": "https://yourselfhealthcoach.com/"
+    }
+  ],
+  "channels": {
+    "linkedin": "https://www.linkedin.com/in/pattydurell-ceo-educator-speaker-selfhealthexpert",
+    "substack": "https://pattydurell.substack.com/",
+    "emailList": "https://pattydurell.substack.com/",
+    "youtube": null,
+    "podcastAppearances": [],
+    "sources": [
+      "https://yourselfhealthcoach.com/contact/",
+      "https://yourselfhealthcoach.com/"
+    ]
+  },
+  "sources": [
+    "https://yourselfhealthcoach.com/home/",
+    "https://yourselfhealthcoach.com/",
+    "https://yourselfhealthcoach.com/speaking/",
+    "https://yourselfhealthcoach.com/contact/",
+    "https://yourselfhealthcoach.com/four-keys-resources/",
+    "https://yourselfhealthcoach.com/saboteur-assessment/",
+    "https://yourselfhealthcoach.com/privacy-policy/",
+    "Patty Durell Brand Guidelines (November 2026)"
+  ]
+}
