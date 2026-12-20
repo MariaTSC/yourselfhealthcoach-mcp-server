@@ -1,0 +1,20 @@
+{
+  "name": "yshc-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency Cloudflare Workers Remote MCP server, llms.txt and OpenAPI feed for Your Self-Health Coach (Patty Durell).",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "smoke": "node tests/smoke.mjs",
+    "test": "npm run typecheck && npm run smoke",
+    "deploy:dry-run": "wrangler deploy --dry-run --outdir dist",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
+  }
+}
